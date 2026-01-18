@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClarityTalkss - Tarot Reading & Charity Platform</title>
+    <meta name="description" content="Find clarity through ethical tarot readings and support charity for social causes. Professional, trustworthy guidance for personal growth and community impact.">
+    <meta name="keywords" content="tarot reading, charity, spiritual guidance, clarity, personal growth, donations">
+    <meta name="author" content="ClarityTalkss">
+    <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzMzMzMzMyIvPgo8dGV4dCB4PSIxNiIgeT0iMjAiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iI2ZmZiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QzwvdGV4dD4KPHN2Zz4=">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #2e1a47, #1a1a2e);
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1, h2, h3 {
+            color: #d4af37;
+            text-align: center;
+            font-weight: 700;
+        }
+        p {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+        .btn {
+            background: linear-gradient(135deg, #6a0dad, #1e90ff);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+        }
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI2MDAiIHZpZXdCb3g9IjAgMCAxMjAwIDYwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjMmUxYTQ3Ii8+CjxjaXJjbGUgY3g9IjYwMCIgY3k9IjMwMCIgcj0iMjAwIiBmaWxsPSIjMWExYTJlIiBvcGFjaXR5PSIwLjUiLz4KPHN0YXIgY3g9IjUwMCIgY3k9IjIwMCIgcj0iNTAiIGZpbGw9IiNkNGFmMzciLz4KPHN0YXIgY3g9IjcwMCIgY3k9IjQwMCIgcj0iNDAiIGZpbGw9IiNkNGFmMzciLz4KPHN0YXIgY3g9IjgwMCIgY3k9IjEwMCIgcj0iMzAiIGZpbGw9IiNkNGFmMzciLz4KPHN2Zz4=') no-repeat center center;
+            background-size: cover;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+        .hero > * {
+            position: relative;
+            z-index: 2;
+        }
+        .section {
+            padding: 60px 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .tarot-cards, .impact-cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px;
+            width: 250px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        .donation-form {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .donation-form input, .donation-form select {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: #e0e0e0;
+            font-size: 16px;
+        }
+        .donation-form input::placeholder {
+            color: #ccc;
+        }
+        .qr-code {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .qr-code img {
+            width: 150px;
+            height: 150px;
+        }
+        .thank-you {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            color: #d4af37;
+            font-size: 20px;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: #2e1a47;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .close {
+            color: #d4af37;
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .tarot-cards, .impact-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card {
+                width: 80%;
+            }
+            .hero {
+                padding: 50px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav style="text-align: center; padding: 20px; background: rgba(0, 0, 0, 0.5);">
+        <a href="#home" class="btn nav-link">Home</a>
+        <a href="#about" class="btn nav-link">About</a>
+        <a href="#contact" class="btn nav-link">Contact</a>
+        <a href="#privacy" class="btn nav-link">Privacy Policy</a>
+        <a href="#terms" class="btn nav-link">Terms & Conditions</a>
+    </nav>
+
+    <!-- Home Page -->
+    <section id="home" class="hero section visible">
+        <h1>Find Clarity Within. Create Change Beyond.</h1>
+        <p>At ClarityTalkss, we offer ethical tarot readings as a tool for insight, emotional clarity, and fresh perspective. Our mission extends to supporting charity and social causes, helping those in need through compassion and action.</p>
+        <br>
+        <a href="#tarot" class="btn">🔮 Get Tarot Reading</a>
+        <a href="#donate" class="btn">❤️ Donate for Charity</a>
+    </section>
+
+    <!-- Tarot Reading Section -->
+    <section id="tarot" class="section">
+        <div class="container">
+            <h2>Ethical Tarot Readings</h2>
+            <p>Tarot is a powerful tool for guidance, clarity, and heightened awareness. Our readings are honest, ethical, and respectful, providing insights without judgment. We offer various types to suit your needs.</p>
+            <div class="tarot-cards">
+                <div class="card">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDEwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTUwIiByeD0iMTAiIGZpbGw9IiM2YTBkYWQiLz4KPHRleHQgeD0iNTAiIHk9Ijc1IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNkNGFmMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiPkxvdmUgJiBSZWxhdGlvbnM8L3RleHQ+Cjwvc3ZnPg==" alt="Love & Relationships Tarot Card" width="100" height="150">
+                    <h3>Love & Relationships</h3>
+                    <p>Gain insights into matters of the heart and connections.</p>
+                </div>
+                <div class="card">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDEwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTUwIiByeD0iMTAiIGZpbGw9IiM2YTBkYWQiLz4KPHRleHQgeD0iNTAiIHk9Ijc1IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNkNGFmMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiPkNhcmVlciAmIEZpbmFuY2U8L3RleHQ+Cjwvc3ZnPg==" alt="Career & Finance Tarot Card" width="100" height="150">
+                    <h3>Career & Finance</h3>
+                    <p>Navigate professional paths and financial decisions.</p>
+                </div>
+                <div class="card">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDEwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTUwIiByeD0iMTAiIGZpbGw9IiM2YTBkYWQiLz4KPHRleHQgeD0iNTAiIHk9Ijc1IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNkNGFmMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiPlBlcnNvbmFsIEdyb3d0aDwvdGV4dD4KPHN2Zz4=" alt="Personal Growth Tarot Card" width="100" height="150">
+                    <h3>Personal Growth</h3>
+                    <p>Explore self-discovery and inner development.</p>
+                </div>
+                <div class="card">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjE1MCIgdmlld0JveD0iMCAwIDEwMCAxNTAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxMDAiIGhlaWdodD0iMTUwIiByeD0iMTAiIGZpbGw9IiM2YTBkYWQiLz4KPHRleHQgeD0iNTAiIHk9Ijc1IiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTIiIGZpbGw9IiNkNGFmMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiPkllcyAvIE5vIEd1aWRhbmNlPC90ZXh0Pgo8L3N2Zz4=" alt="Yes/No Guidance Tarot Card" width="100" height="150">
+                    <h3>Yes / No Guidance</h3>
+                    <p>Clear answers to straightforward questions.</p>
+                </div>
+            </div>
+            <p style="font-style: italic; margin-top: 40px;">Tarot readings are for guidance purposes only and are not a substitute for medical, legal, or financial advice.</p>
+        </div>
+    </section>
+
+    <!-- Charity & Impact Section -->
+    <section id="charity" class="section">
+        <div class="container">
+            <h2>Charity & Impact</h2>
+            <p>Our mission is to support emotional wellbeing, help underprivileged people, and provide education and basic needs. We believe in creating meaningful change through compassion.</p>
+            <p>All donations are used responsibly to create meaningful impact.</p>
+            <div class="impact-cards">
+                <div class="card">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjQwIiBmaWxsPSIjZGQ5OTk5Ii8+CjxwYXRoIGQ9Ik0zMCA0MWMwLTEwIDEwLTEwIDIwIDAgMTAgMTAgMTAgMjAgMCAyMCIgZmlsbD0iIzZhMGRhZCIvPgo8L3N2Zz4=" alt="Helping Hands" width="100" height="100">
+                    <h3>Emotional Support</h3>
+                    <p>Providing resources for mental health and wellbeing.</p>
+                </div>
+                <div class="card">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIGZpbGw9
